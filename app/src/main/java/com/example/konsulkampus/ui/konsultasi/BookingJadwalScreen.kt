@@ -67,6 +67,13 @@ fun BookingJadwalScreen(
     val scope = rememberCoroutineScope()
     val bookingRepository = remember { BookingRepository() }
 
+    val backgroundColor = Color(0xFFF7F8FF)
+    val primaryColor = Color(0xFF4F6CFF)
+    val softBlue = Color(0xFFEAF0FF)
+    val darkText = Color(0xFF1F2937)
+    val grayText = Color(0xFF6B7280)
+    val borderColor = Color(0xFFE5E7EB)
+
     var selectedDate by remember { mutableStateOf<TanggalKalender?>(null) }
     var selectedTime by remember { mutableStateOf<String?>(null) }
     var currentMonthOffset by remember { mutableStateOf(0) }
@@ -83,13 +90,13 @@ fun BookingJadwalScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(backgroundColor)
             .padding(24.dp)
             .verticalScroll(scrollState)
     ) {
         Image(
             painter = painterResource(id = R.drawable.back),
-            contentDescription = null,
+            contentDescription = "Kembali",
             modifier = Modifier
                 .size(32.dp)
                 .clickable {
@@ -102,32 +109,80 @@ fun BookingJadwalScreen(
         Text(
             text = "Booking Jadwal",
             fontSize = 24.sp,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = darkText
         )
 
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "Booking dilakukan online, lalu konsultasi dilakukan offline sesuai jadwal yang dipilih.",
+            text = "Pilih jadwal secara online untuk pertemuan konsultasi offline dengan dosen.",
             fontSize = 13.sp,
-            color = Color.Gray,
+            color = grayText,
             lineHeight = 18.sp
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(18.dp))
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = softBlue
+            ),
+            shape = RoundedCornerShape(18.dp),
+            elevation = CardDefaults.cardElevation(
+                defaultElevation = 1.dp
+            )
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Text(
+                    text = "Konsep Booking",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = darkText
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                BookingSummaryRow(
+                    label = "Booking",
+                    value = "Online melalui aplikasi"
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                BookingSummaryRow(
+                    label = "Pertemuan",
+                    value = "Offline dengan dosen"
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(22.dp))
 
         Text(
             text = "Pilih Tanggal",
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = darkText
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            border = BorderStroke(1.dp, Color.LightGray),
-            shape = RoundedCornerShape(12.dp)
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White
+            ),
+            border = BorderStroke(
+                1.dp,
+                borderColor
+            ),
+            shape = RoundedCornerShape(22.dp),
+            elevation = CardDefaults.cardElevation(
+                defaultElevation = 3.dp
+            )
         ) {
             Column(
                 modifier = Modifier.padding(16.dp)
@@ -139,9 +194,9 @@ fun BookingJadwalScreen(
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.backtanggal),
-                        contentDescription = null,
+                        contentDescription = "Bulan sebelumnya",
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(26.dp)
                             .clickable {
                                 currentMonthOffset = currentMonthOffset - 1
                                 selectedDate = null
@@ -151,14 +206,15 @@ fun BookingJadwalScreen(
                     Text(
                         text = bulanTahun,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp
+                        fontSize = 17.sp,
+                        color = darkText
                     )
 
                     Image(
                         painter = painterResource(id = R.drawable.backtanggal),
-                        contentDescription = null,
+                        contentDescription = "Bulan selanjutnya",
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(26.dp)
                             .rotate(180f)
                             .clickable {
                                 currentMonthOffset = currentMonthOffset + 1
@@ -167,7 +223,7 @@ fun BookingJadwalScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
                 Row(modifier = Modifier.fillMaxWidth()) {
                     DayHeader("Min", Modifier.weight(1f))
@@ -198,6 +254,7 @@ fun BookingJadwalScreen(
                             DateCell(
                                 tanggal = tanggal,
                                 isSelected = isSelected,
+                                primaryColor = primaryColor,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 if (tanggal.isCurrentMonth) {
@@ -218,8 +275,10 @@ fun BookingJadwalScreen(
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F8FF)),
-            shape = RoundedCornerShape(12.dp)
+            colors = CardDefaults.cardColors(
+                containerColor = softBlue
+            ),
+            shape = RoundedCornerShape(18.dp)
         ) {
             Column(
                 modifier = Modifier.padding(14.dp)
@@ -228,7 +287,7 @@ fun BookingJadwalScreen(
                     text = "Ringkasan Tanggal",
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
-                    color = Color(0xFF1F2937)
+                    color = darkText
                 )
 
                 Spacer(modifier = Modifier.height(6.dp))
@@ -236,7 +295,7 @@ fun BookingJadwalScreen(
                 Text(
                     text = selectedDate?.tanggalLengkap ?: "Belum memilih tanggal",
                     fontSize = 13.sp,
-                    color = Color(0xFF6B7280)
+                    color = grayText
                 )
             }
         }
@@ -245,7 +304,8 @@ fun BookingJadwalScreen(
 
         Text(
             text = "Pilih Waktu",
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = darkText
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -263,6 +323,8 @@ fun BookingJadwalScreen(
                 TimeCard(
                     waktu = waktuPertama.waktu,
                     isSelected = selectedTime == waktuPertama.waktu,
+                    primaryColor = primaryColor,
+                    borderColor = borderColor,
                     modifier = Modifier.weight(1f)
                 ) {
                     selectedTime = waktuPertama.waktu
@@ -274,6 +336,8 @@ fun BookingJadwalScreen(
                     TimeCard(
                         waktu = waktuKedua.waktu,
                         isSelected = selectedTime == waktuKedua.waktu,
+                        primaryColor = primaryColor,
+                        borderColor = borderColor,
                         modifier = Modifier.weight(1f)
                     ) {
                         selectedTime = waktuKedua.waktu
@@ -291,45 +355,54 @@ fun BookingJadwalScreen(
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F8FF)),
-            shape = RoundedCornerShape(12.dp)
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White
+            ),
+            border = BorderStroke(
+                1.dp,
+                borderColor
+            ),
+            shape = RoundedCornerShape(22.dp),
+            elevation = CardDefaults.cardElevation(
+                defaultElevation = 2.dp
+            )
         ) {
             Column(
-                modifier = Modifier.padding(14.dp)
+                modifier = Modifier.padding(16.dp)
             ) {
                 Text(
                     text = "Ringkasan Booking",
                     fontWeight = FontWeight.Bold,
-                    fontSize = 13.sp,
-                    color = Color(0xFF1F2937)
+                    fontSize = 15.sp,
+                    color = darkText
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 BookingSummaryRow(
                     label = "Tanggal",
                     value = selectedDate?.tanggalLengkap ?: "Belum dipilih"
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(7.dp))
 
                 BookingSummaryRow(
                     label = "Waktu",
                     value = selectedTime ?: "Belum dipilih"
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(7.dp))
 
                 BookingSummaryRow(
                     label = "Booking",
                     value = "Online melalui aplikasi"
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(7.dp))
 
                 BookingSummaryRow(
-                    label = "Konsultasi",
-                    value = "Pertemuan offline"
+                    label = "Pertemuan",
+                    value = "Offline dengan dosen"
                 )
             }
         }
@@ -372,11 +445,11 @@ fun BookingJadwalScreen(
             enabled = !isLoading,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp),
+                .height(54.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF3F51B5)
+                containerColor = primaryColor
             ),
-            shape = RoundedCornerShape(12.dp)
+            shape = RoundedCornerShape(18.dp)
         ) {
             if (isLoading) {
                 CircularProgressIndicator(
@@ -385,11 +458,14 @@ fun BookingJadwalScreen(
                 )
             } else {
                 Text(
-                    text = "Booking Sekarang",
-                    color = Color.White
+                    text = "Simpan Booking",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 
@@ -402,7 +478,7 @@ fun DayHeader(
         text = text,
         fontWeight = FontWeight.Bold,
         fontSize = 12.sp,
-        color = Color.Gray,
+        color = Color(0xFF6B7280),
         modifier = modifier,
         textAlign = TextAlign.Center
     )
@@ -412,6 +488,7 @@ fun DayHeader(
 fun DateCell(
     tanggal: TanggalKalender,
     isSelected: Boolean,
+    primaryColor: Color,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -422,7 +499,7 @@ fun DateCell(
             .clip(CircleShape)
             .background(
                 if (isSelected) {
-                    Color(0xFF4A61E1)
+                    primaryColor
                 } else {
                     Color.Transparent
                 }
@@ -438,9 +515,9 @@ fun DateCell(
                 if (isSelected) {
                     Color.White
                 } else if (!tanggal.isCurrentMonth) {
-                    Color.LightGray
+                    Color(0xFFCBD5E1)
                 } else {
-                    Color.Black
+                    Color(0xFF1F2937)
                 },
             fontWeight =
                 if (isSelected) {
@@ -457,6 +534,8 @@ fun DateCell(
 fun TimeCard(
     waktu: String,
     isSelected: Boolean,
+    primaryColor: Color,
+    borderColor: Color,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -469,7 +548,7 @@ fun TimeCard(
         colors = CardDefaults.cardColors(
             containerColor =
                 if (isSelected) {
-                    Color(0xFF4A61E1)
+                    primaryColor
                 } else {
                     Color.White
                 }
@@ -479,10 +558,13 @@ fun TimeCard(
             if (isSelected) {
                 Color.Transparent
             } else {
-                Color.LightGray
+                borderColor
             }
         ),
-        shape = RoundedCornerShape(24.dp)
+        shape = RoundedCornerShape(24.dp),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = if (isSelected) 2.dp else 1.dp
+        )
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -491,11 +573,12 @@ fun TimeCard(
             Text(
                 text = waktu,
                 fontSize = 14.sp,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                 color =
                     if (isSelected) {
                         Color.White
                     } else {
-                        Color.Black
+                        Color(0xFF1F2937)
                     }
             )
         }
@@ -514,7 +597,7 @@ fun BookingSummaryRow(
         Text(
             text = label,
             fontSize = 12.sp,
-            color = Color.Gray,
+            color = Color(0xFF6B7280),
             modifier = Modifier.weight(1f)
         )
 
