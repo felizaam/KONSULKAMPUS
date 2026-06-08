@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "233678489976",
+    "project_id": "konsulkampus-12deb",
+    "storage_bucket": "konsulkampus-12deb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:233678489976:android:0855555e60db530debe08d",
+        "android_client_info": {
+          "package_name": "com.example.konsulkampus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHLNNhTpx9yca-cwv7LzZXW0is0ZYBSHk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
